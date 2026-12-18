@@ -1,0 +1,664 @@
+.flow,
+.owner {
+  width: min(90%, 800px);
+  margin: auto;
+  padding: clamp(28px, 5vw, 70px) 0 100px;
+}
+.flow h1,
+.owner h1 {
+  font-size: clamp(36px, 4.1vw, 58px);
+  outline: 0;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+  min-width: 0;
+}
+.stack .stack {
+  gap: 16px;
+}
+.stack > .btn,
+.stack > .link,
+.stack > button.link {
+  align-self: flex-start;
+}
+.steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 32px;
+  isolation: isolate;
+}
+.steps:before {
+  content: "";
+  position: absolute;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 11px, var(--sun) 11px 29px, var(--ink) 29px 40px);
+  border-block: 4px solid var(--ink);
+  width: 100%;
+  height: 10px;
+  top: 15px;
+  z-index: -1;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  background: var(--warm);
+  padding: 0 14px;
+}
+.steps li:first-child {
+  padding-left: 0;
+}
+.steps li:last-child {
+  padding-right: 0;
+}
+.steps b {
+  background: var(--warm);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+}
+.steps li[data-on="true"] b {
+  background: var(--sun);
+}
+.notice {
+  margin-bottom: 22px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 650;
+  background: #ffe8a0;
+  border-left: 4px solid var(--sun);
+}
+form h1 {
+  margin-bottom: 8px;
+}
+label,
+legend {
+  display: block;
+  font-size: 15px;
+  font-weight: 730;
+}
+legend {
+  margin-bottom: 8px;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  font:
+    500 16px/1.5 Open,
+    sans-serif;
+  border: 1px solid #9a9c95;
+  background: white;
+  border-radius: 5px;
+}
+select {
+  height: 50px;
+}
+textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+input[type="checkbox"] {
+  height: 19px;
+  width: 19px;
+  accent-color: var(--ink);
+  flex: none;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+input.trap {
+  position: absolute !important;
+  opacity: 0;
+  height: 1px !important;
+  width: 1px !important;
+  left: -10000px;
+  pointer-events: none;
+}
+.fields,
+.surfacePick,
+.paths,
+.measureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.surfacePick {
+  grid-template-columns: repeat(3, 1fr);
+}
+.surfacePick button,
+.paths button,
+.manual,
+.pills button {
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #b3b4ac;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 730;
+  min-height: 64px;
+  padding: 12px;
+}
+.surfacePick button[aria-pressed="true"],
+.paths button[aria-pressed="true"],
+.pills button[aria-pressed="true"],
+.manual[aria-pressed="true"] {
+  border: 1px solid var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--sun);
+}
+.sample {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: url(/mix.webp) left center/240% auto;
+}
+.sample.tex1 {
+  background-position: right center;
+}
+.paths > * {
+  min-height: 82px;
+}
+.paths button {
+  font-size: 18px;
+  gap: 16px;
+}
+.paths button svg {
+  width: 30px;
+  height: 30px;
+}
+.paths button:hover,
+.surfacePick button:hover,
+.manual:hover,
+.pills button:hover {
+  border-color: var(--ink);
+}
+.pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pills button {
+  font-size: 14px;
+  min-height: 42px;
+  padding: 8px 14px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  flex-shrink: 0;
+}
+.manual {
+  flex-direction: column;
+  gap: 0;
+  background: transparent;
+  border-style: dashed;
+}
+.manual small,
+.muted,
+.markText {
+  font-size: 14px;
+  color: #4f5354;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.muted {
+  margin: 4px 0;
+}
+.price,
+.stat,
+.editMark {
+  background: #ebeae3;
+  border-radius: 6px;
+  padding: 20px;
+}
+.price {
+  background: var(--ink);
+  color: white;
+}
+.price strong,
+.stat {
+  font: 700 32px/1.25 var(--head);
+}
+.price strong {
+  color: var(--sun);
+}
+.price p {
+  font-size: 15px;
+  margin-top: 9px;
+}
+.summary,
+.actions {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.summary {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+[role="alert"] {
+  background: #ffebe5;
+  color: #8b2615;
+  padding: 12px;
+  border-left: 3px solid #b5341a;
+  font-size: 15px;
+  font-weight: 600;
+}
+.plan,
+.emptyPlan {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.plan {
+  background-color: white;
+  background-image: radial-gradient(#d8d8d8 0.85px, transparent 1px);
+  background-size: 12px 12px;
+}
+.plan svg {
+  width: min(100%, 480px);
+  font-weight: 700;
+}
+.plan figcaption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: white;
+  padding: 8px;
+}
+.plan strong {
+  font-size: 19px;
+}
+.measureGrid {
+  gap: 24px;
+}
+.emptyPlan {
+  padding: 24px;
+  color: #4a4a4a;
+}
+.drop {
+  background: #fff;
+  position: relative;
+  border: 2px dashed #93958b;
+  border-radius: 6px;
+  padding: 28px 16px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.drop b {
+  font-size: 18px;
+}
+.drop span {
+  font-weight: 500;
+  color: #535353;
+}
+.drop input[type="file"] {
+  cursor: pointer;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.drop:focus-within {
+  outline: 3px solid #1258bb;
+}
+.photoView {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 8px 0;
+}
+.photoBox {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  margin: auto;
+  isolation: isolate;
+}
+.photoBox img {
+  width: 100%;
+  height: auto;
+}
+.photoBox[data-edit="true"] {
+  cursor: crosshair;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  background: var(--sun);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #0007;
+  border: 2px solid var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.photoBox[data-edit="true"] .pin {
+  cursor: move;
+  touch-action: none;
+}
+.pin[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px white,
+    0 3px 9px #0006;
+  z-index: 2;
+}
+.editMark {
+  display: grid;
+  gap: 10px;
+}
+.signPage .compare {
+  aspect-ratio: 1.3;
+}
+.owner {
+  width: min(90%, 1160px);
+}
+.login {
+  max-width: 460px;
+}
+.owner .top {
+  border-bottom: 0;
+}
+.ownerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.ownerNav button {
+  padding: 10px 17px;
+  border-radius: 5px;
+  font-weight: 730;
+  background: #e7e6dd;
+}
+.ownerNav button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sun);
+}
+.inboxRow {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr 1.3fr 1.2fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.inboxRow:hover {
+  background: #ffcb211c;
+}
+.inboxRow span {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  min-width: 0;
+}
+.inboxRow small {
+  font-weight: 500;
+  font-size: 14px;
+}
+.status {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  background: #e4e3dd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.status[data-new="true"] {
+  background: var(--sun);
+}
+.adminGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 4vw;
+}
+.owner section,
+.blockForm {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.owner h2 {
+  font-size: 35px;
+}
+.owner .btn {
+  font-size: 15px;
+}
+.owner .btn.short {
+  padding: 12px 16px;
+}
+.owner .saved {
+  font-weight: 700;
+  background: #dfefcf;
+  padding: 12px;
+}
+.owner .fields img {
+  width: 100%;
+  aspect-ratio: 1.35;
+  object-fit: cover;
+}
+.owner input[type="file"] {
+  padding: 8px;
+  font-size: 14px;
+}
+.owner input::file-selector-button {
+  padding: 6px 8px;
+  margin-right: 8px;
+  background: var(--sun);
+  cursor: pointer;
+}
+.owner label {
+  min-width: 0;
+}
+.owner .stack p {
+  overflow-wrap: anywhere;
+}
+.owner .spread {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 740px) {
+  .steps {
+    margin-bottom: 16px;
+  }
+  .steps li {
+    font-size: 12px;
+    padding: 0 5px;
+    gap: 5px;
+    flex-direction: column;
+  }
+  .steps b {
+    height: 32px;
+    width: 32px;
+  }
+  .steps:before {
+    top: 12px;
+  }
+  .surfacePick,
+  .measureGrid,
+  .adminGrid {
+    grid-template-columns: 1fr;
+  }
+  .surfacePick button {
+    justify-content: flex-start;
+    padding: 12px 16px;
+    min-height: 54px;
+  }
+  .surfacePick span {
+    height: 30px;
+    width: 30px;
+  }
+  .surfacePick svg {
+    margin-left: auto;
+  }
+  .paths button,
+  .paths .btn {
+    font-size: 15px;
+    padding: 16px 8px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stack {
+    gap: 18px;
+  }
+  .flow .spread {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .flow .summary .spread {
+    gap: 6px;
+  }
+  .notice {
+    font-size: 12px;
+  }
+  .price,
+  .stat,
+  .editMark {
+    padding: 16px;
+  }
+  .price strong {
+    font-size: 27px;
+  }
+  .pin {
+    width: 27px;
+    height: 27px;
+  }
+  .inboxRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .inboxRow span:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  .ownerNav {
+    gap: 6px;
+  }
+  .ownerNav button {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .owner .adminGrid {
+    gap: 28px;
+  }
+  .plan {
+    padding: 5px;
+  }
+  .flow .fields {
+    gap: 8px;
+  }
+  .plan figcaption {
+    font-size: 13px;
+  }
+}
+.spotNotice {
+  border-left: 4px solid var(--sun);
+  padding-left: 14px;
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stepAnimate,
+  .finish,
+  .price,
+  .photoView {
+    animation: slideUp 0.42s cubic-bezier(0.2, 0.75, 0.33, 1) both;
+  }
+  .pin {
+    animation: pinDown 0.38s cubic-bezier(0.16, 0.88, 0.42, 1.5);
+  }
+  .steps li b {
+    transition: background-color 0.25s;
+  }
+  .surfacePick button,
+  .paths button,
+  .pills button {
+    transition:
+      background 0.25s,
+      border-color 0.25s,
+      transform 0.25s;
+  }
+  .surfacePick button:active,
+  .paths button:active,
+  .pills button:active {
+    transform: scale(0.97);
+  }
+  .plan rect {
+    animation: paintRect 0.36s ease-out backwards;
+    transform-box: fill-box;
+    transform-origin: left bottom;
+  }
+  .plan g + g rect {
+    animation-delay: 0.1s;
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pinDown {
+  from {
+    scale: 0.4;
+    opacity: 0.45;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes paintRect {
+  from {
+    transform: scaleX(0.12);
+  }
+  to {
+    transform: none;
+  }
+}

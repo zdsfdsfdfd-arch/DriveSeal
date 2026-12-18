@@ -1,0 +1,538 @@
+.materialLink {
+  margin-top: 16px;
+  font-size: 15px;
+}
+.nav a[aria-current="page"]:after {
+  transform: scaleX(1);
+}
+.nav,
+footer nav {
+  gap: clamp(17px, 1.8vw, 44px);
+}
+@media (min-width: 996px) and (max-width: 1250px) {
+  .nav,
+  footer nav {
+    font-size: 13px;
+    gap: 1.25vw;
+  }
+  .nav:has(a:nth-child(7)) {
+    gap: 0.95vw;
+    font-size: 12px;
+  }
+  .top:has(.nav a:nth-child(7)) .logo {
+    width: 160px;
+  }
+  .top:has(.nav a:nth-child(7)) .headerCTA {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 995px) {
+  footer nav {
+    gap: 10px 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav a[aria-current="page"] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav a[aria-current="page"]:before {
+    content: "";
+    width: 9px;
+    height: 14px;
+    background: var(--ink);
+    transform: skew(-13deg);
+  }
+  .nav.open {
+    max-height: calc(100dvh - 84px - var(--cookie-offset, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 760px) {
+  footer nav {
+    justify-content: flex-start;
+    gap: 12px 20px;
+  }
+}
+.topicPage {
+  overflow: clip;
+}
+.topicPage main {
+  --padY: clamp(42px, 5.8vw, 120px);
+  overflow-wrap: anywhere;
+}
+.topicPage main h1 {
+  font-size: clamp(54px, 6.1vw, 128px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.topicPage main h2 {
+  font-size: clamp(32px, 3.65vw, 75px);
+  line-height: 1.1;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: clamp(13px, 1.04vw, 17px);
+  font-weight: 650;
+  padding: clamp(24px, 2.5vw, 52px) var(--edge);
+}
+.crumbs a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crumbs svg {
+  opacity: 0.6;
+}
+.crumbs span {
+  color: #545652;
+}
+.topicHeading {
+  display: grid;
+  grid-template-columns: 1.17fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  padding: 0.75vw var(--edge) 3.8vw;
+}
+.topicHeading p,
+.detailArt p,
+.topicNote p,
+.cityCodes p,
+.searchFAQ .answer p {
+  font-size: clamp(16px, 1.37vw, 28px);
+  line-height: 1.55;
+  max-width: 57ch;
+  text-wrap: pretty;
+}
+.serviceOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 1.7vw, 36px);
+  margin-inline: var(--edge);
+}
+.materialArt {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 20px;
+  background: #202224;
+  color: var(--warm);
+}
+.materialArt:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #090a0ce0 0%, #0c0c0c24 85%),
+    url(/mix.webp) left center / 210% 100%;
+  transition: transform 0.65s var(--ease);
+}
+.materialArt.concrete {
+  color: var(--ink);
+  background: #e7e2d5;
+}
+.materialArt.concrete:before {
+  background:
+    linear-gradient(0deg, #f4f2ebea 0%, #fff1 85%),
+    url(/mix.webp) right center / 210% 100%;
+}
+.serviceOptions a {
+  min-height: clamp(295px, 27vw, 600px);
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(27px, 3vw, 58px);
+  border-bottom: 6px solid var(--sun);
+}
+.materialName {
+  max-width: 10ch;
+  font: 700 clamp(43px, 4.2vw, 98px)/1.08 var(--head);
+  letter-spacing: -0.035em;
+}
+.serviceArrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  width: clamp(54px, 4.7vw, 96px);
+  aspect-ratio: 1;
+  color: var(--ink);
+  background: var(--sun);
+  transition: transform 0.4s var(--ease);
+}
+.serviceOptions a:hover:before {
+  transform: scale(1.05);
+}
+.serviceOptions a:hover .serviceArrow {
+  transform: translate(4px, -5px);
+}
+.topicNote,
+.startRoutes,
+.areaDirectory {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+  padding: var(--padY) var(--edge);
+}
+.topicNote p {
+  margin-top: 18px;
+  max-width: 61ch;
+  white-space: pre-line;
+}
+.topicNote .btn {
+  flex: none;
+}
+.topicNote h2 {
+  text-wrap: balance;
+}
+.topicPage :is(.startRoutes, .areaDirectory, .serviceSwitch) + .topicNote {
+  border-top: 1px solid var(--line);
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #eae7db;
+}
+.detailArt {
+  padding: var(--padY) var(--edge);
+  flex-direction: column;
+  justify-content: end;
+  min-height: clamp(450px, 37vw, 810px);
+}
+.detailArt:before {
+  background-image: linear-gradient(0deg, #09090af5 0%, #10111175 90%), url(/mix.webp);
+}
+.detailArt.concrete:before {
+  background-image: linear-gradient(0deg, #f4f3effa 0%, #fcfcfa55 90%), url(/mix.webp);
+}
+.detailArt p {
+  max-width: 45ch;
+}
+.quickPrice {
+  align-self: center;
+  padding: clamp(30px, 4.7vw, 90px) var(--edge);
+}
+.topicPage .quickPrice h2 {
+  font-size: clamp(34px, 3.3vw, 78px);
+}
+.quickPrice > p {
+  font-size: 15px;
+  margin: 12px 0 24px;
+}
+.quickPrice fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px 14px;
+}
+.quickPrice .btn {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  width: 100%;
+}
+.quickPrice .textlink {
+  margin-top: 22px;
+  font-size: 15px;
+}
+.quickResult {
+  border-top: 1px solid #99998a;
+  margin-top: 24px;
+  padding-top: 14px;
+}
+.quickResult strong {
+  font: 700 clamp(27px, 2.4vw, 50px)/1.3 var(--head);
+  letter-spacing: -0.02em;
+}
+.quickResult p {
+  margin-block: 8px 18px;
+  font-size: 15px;
+}
+.quickResult .btn {
+  background: var(--sun);
+  color: var(--ink);
+}
+.quickResult svg {
+  color: inherit;
+}
+.quickResult .btn:hover {
+  background: var(--ink);
+  color: var(--sun);
+}
+.serviceSwitch {
+  padding: 24px var(--edge);
+  display: flex;
+  gap: 15px 32px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.topicPage .walkthrough,
+.topicPage .regionContent {
+  padding-top: 1.5vw;
+}
+.topicPage .inspectIntro h1 {
+  margin-top: 0.22em;
+  font-size: clamp(48px, 5.1vw, 120px);
+}
+.topicPage .walkthrough + .topicNote {
+  background: #ebe8db;
+}
+.topicPage .walkthrough h3 {
+  font-size: clamp(27px, 2.3vw, 54px);
+}
+.topicPage[data-path="service-area"] .crumbs {
+  background: #eeeada;
+}
+.topicPage .regionContent {
+  align-items: center;
+}
+.topicPage .regionContent h1 {
+  font-size: clamp(46px, 5.4vw, 112px);
+}
+.areaDirectory,
+.startRoutes {
+  align-items: flex-start;
+}
+.areaDirectory h2,
+.startRoutes h2 {
+  width: 36%;
+  text-wrap: balance;
+}
+.cityList,
+.startRoutes > div {
+  width: 54%;
+}
+.cityList > div:first-child {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cityList button {
+  padding: 10px 17px;
+  font-weight: 730;
+  border: 1px solid;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+.cityList button[aria-pressed="true"] {
+  color: var(--sun);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.cityCodes p {
+  margin-top: 21px;
+}
+.cityCodes a {
+  margin: 16px 24px 0 0;
+}
+.startRoutes a {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  font-weight: 740;
+  font-size: clamp(18px, 1.5vw, 32px);
+}
+.startRoutes a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.startRoutes a:hover svg {
+  transform: translate(3px, -3px);
+}
+.faqPage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 6vw;
+  padding: 2vw var(--edge) var(--padY);
+}
+.faqPage .topicHeading {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+.faqPage + .topicNote {
+  background: #eeeadb;
+}
+.searchBox {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1.5px solid var(--ink);
+  padding: 0 18px;
+  margin-bottom: 26px;
+  background: white;
+  border-radius: 4px;
+}
+.searchBox input[type="text"] {
+  margin: 0;
+  border: 0;
+  padding-inline: 0;
+}
+.searchBox svg {
+  flex: none;
+}
+.searchBox button {
+  padding: 8px;
+}
+.searchFAQ .answer p {
+  padding-bottom: 24px;
+}
+.portfolioList {
+  margin-inline: var(--edge);
+  padding-bottom: var(--padY);
+}
+.portfolioList article {
+  margin-top: 24px;
+}
+.topicPage .portfolioList h2 {
+  font-size: clamp(27px, 2.3vw, 48px);
+}
+.publishing {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.publishing .btn {
+  font-size: 15px;
+  padding: 14px 20px;
+}
+.publishing .btn:first-child {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--warm);
+}
+.copyPreview {
+  padding: clamp(21px, 3vw, 44px);
+  overflow-wrap: anywhere;
+  background: #ebe8db;
+  align-self: start;
+}
+.copyPreview p {
+  white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topicPage main,
+  .cityCodes,
+  .quickResult {
+    animation: copyChange 0.44s var(--ease);
+  }
+}
+@media (max-width: 960px) {
+  .topicPage main h1 {
+    font-size: clamp(42px, 5.7vw, 60px);
+  }
+  .serviceOptions a {
+    min-height: 30vw;
+    padding: 22px;
+  }
+  .materialName {
+    font-size: 4.3vw;
+  }
+  .serviceArrow {
+    width: 46px;
+  }
+  .detailGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .detailArt,
+  .quickPrice {
+    padding: 32px var(--edge);
+  }
+  .detailArt {
+    min-height: 400px;
+  }
+  .topicPage .quickPrice h2 {
+    font-size: 32px;
+  }
+  .topicPage .regionContent h1 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .topicHeading,
+  .serviceOptions,
+  .detailGrid,
+  .faqPage {
+    grid-template-columns: 1fr;
+  }
+  .topicHeading {
+    padding: 0 var(--edge) 28px;
+    gap: 16px;
+  }
+  .topicPage main h1,
+  .topicPage .regionContent h1,
+  .topicPage .inspectIntro h1 {
+    font-size: clamp(40px, 10.8vw, 63px);
+    letter-spacing: -0.033em;
+  }
+  .serviceOptions a {
+    min-height: clamp(176px, 50vw, 245px);
+    padding: 20px;
+  }
+  .materialName {
+    font-size: clamp(31px, 8.6vw, 52px);
+  }
+  .serviceArrow svg {
+    width: 25px;
+  }
+  .crumbs {
+    font-size: 12px;
+    gap: 5px;
+    padding-block: 21px;
+  }
+  .topicNote,
+  .areaDirectory,
+  .startRoutes {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .topicNote .btn {
+    max-width: 100%;
+    gap: 12px;
+  }
+  .areaDirectory h2,
+  .startRoutes h2,
+  .cityList,
+  .startRoutes > div {
+    width: 100%;
+  }
+  .cityList button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .serviceSwitch {
+    font-size: 14px;
+  }
+  .detailArt {
+    min-height: 280px;
+    padding-block: 40px;
+  }
+  .quickPrice fieldset {
+    gap: 15px 12px;
+  }
+  .quickPrice > p {
+    font-size: 14px;
+  }
+  .faqPage {
+    padding-top: 0;
+    gap: 26px;
+  }
+  .faqPage .topicHeading {
+    gap: 14px;
+  }
+  .topicPage .walkthrough h3 {
+    font-size: clamp(22px, 6.4vw, 32px);
+  }
+}

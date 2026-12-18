@@ -1,0 +1,607 @@
+/* Hide the browser rail only. Keep native scrolling in fields and dialogs. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.sitePage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.sitePage > .top {
+  flex-shrink: 0;
+}
+.sitePage > main {
+  flex: 1;
+}
+.siteLinks,
+.cookieNote {
+  display: flex;
+  gap: 28px;
+  padding: 20px var(--edge);
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--ink);
+  color: var(--warm);
+  font-size: 14px;
+}
+.siteLinks {
+  font-size: clamp(13px, 1vw, 17px);
+  flex-wrap: wrap;
+  padding-block: 24px calc(24px + env(safe-area-inset-bottom));
+  gap: 12px 28px;
+}
+.siteLinks > span {
+  color: #d8d7cd;
+}
+.siteLinks nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px clamp(16px, 2.1vw, 44px);
+  font-weight: 600;
+}
+.siteLinks nav > a,
+.openCookies {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.siteLinks nav > a:hover,
+.openCookies:hover,
+.cookieNote a:hover {
+  color: var(--sun);
+}
+.siteLinks nav > a:hover,
+.openCookies:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.openCookies svg {
+  color: var(--sun);
+}
+html:has(.cookieNote) {
+  --cookie-gap: clamp(12px, 2vw, 26px);
+  --cookie-offset: calc(var(--cookie-height, 0px) + var(--cookie-gap) + env(safe-area-inset-bottom));
+  scroll-padding-bottom: calc(var(--cookie-offset) + 12px);
+}
+body:has(.cookieNote) .siteLinks {
+  padding-bottom: calc(var(--cookie-offset) + 24px);
+}
+.shop:has(.cookieNote) .stickyCTA {
+  bottom: calc(var(--cookie-offset) + 14px);
+}
+.cookieNote {
+  position: fixed;
+  z-index: 100;
+  bottom: calc(var(--cookie-gap) + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(962px, calc(100% - 2 * var(--cookie-gap)));
+  max-height: calc(100dvh - 2 * var(--cookie-gap) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  gap: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 20px 24px;
+  box-shadow:
+    0 6px 27px #0003,
+    0 2px 5px #0002;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+}
+@media print {
+  .cookieNote {
+    display: none;
+  }
+  body:has(.cookieNote) .siteLinks {
+    padding-bottom: 24px;
+  }
+}
+.cookieNote > svg {
+  flex: none;
+  color: var(--sun);
+}
+.cookieNote p {
+  margin-right: auto;
+  text-wrap: pretty;
+}
+.cookieNote a,
+.policyHint a,
+.dialogText a,
+.cookieError button,
+.policyBody a {
+  font-weight: 730;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookieNote a {
+  white-space: nowrap;
+}
+.cookieError {
+  max-width: 390px;
+}
+.cookieOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.cookieOptions button {
+  padding: 11px 16px;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.3;
+  font-weight: 750;
+  border: 1.5px solid;
+  border-radius: 4px;
+  min-height: 44px;
+}
+.cookieNote .cookieOptions button {
+  font-size: 14px;
+  padding-inline: 14px;
+  color: var(--warm);
+  border-color: #ffffffa3;
+}
+.cookieNote .cookieOptions button:last-child {
+  color: var(--ink);
+  background: var(--sun);
+  border-color: var(--sun);
+}
+.cookieNote .cookieOptions button:last-child:hover {
+  background: #ffdc70;
+  border-color: #ffdc70;
+}
+.cookieNote .cookieOptions button:first-child:hover {
+  background: var(--warm);
+  border-color: var(--warm);
+}
+.cookieDialog .cookieOptions button:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+.cookieNote :focus-visible,
+.siteLinks nav > :focus-visible {
+  outline-color: var(--sun);
+}
+.cookieSaved {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  background: var(--warm);
+  color: var(--ink);
+  z-index: 9;
+  padding: 10px 18px;
+  border: 2px solid;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 var(--ink);
+  text-align: center;
+  width: max-content;
+  max-width: 90vw;
+  pointer-events: none;
+  font:
+    700 14px/1.4 Open,
+    sans-serif;
+}
+.cookieDialog {
+  margin: auto;
+  width: min(490px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--warm);
+  text-align: left;
+  border: 2px solid var(--ink);
+  box-shadow: 0 5px var(--ink);
+  font:
+    400 15px/1.52 Open,
+    sans-serif;
+  border-radius: 5px;
+}
+html:has(.cookieDialog[open]) {
+  overflow: hidden;
+}
+html:has(.cookieDialog[open]) .cookieNote {
+  visibility: hidden;
+}
+.cookieDialog::backdrop {
+  background: #0b0e12ae;
+}
+.cookieDialog .dialogHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--sun) url(/grain.png);
+  padding: 17px 16px 17px 24px;
+  border-bottom: 2px solid;
+}
+.cookieDialog h2,
+.shop .cookieDialog h2 {
+  font-size: clamp(26px, 5vw, 34px);
+  letter-spacing: -0.025em;
+}
+.dialogHead button {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.dialogHead button:hover {
+  background: #0001;
+}
+.dialogText {
+  padding: 24px;
+}
+.cookieDialog h3,
+.shop .cookieDialog h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font:
+    780 16px/1.35 Open,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.cookieDialog h3 span {
+  font-size: 13px;
+  color: #345e47;
+  white-space: nowrap;
+}
+.dialogText p {
+  margin-top: 7px;
+  color: #434540;
+}
+.dialogText a {
+  display: inline-flex;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.dialogText h3:not(:first-child) {
+  border-top: 1px solid var(--line);
+  margin-top: 19px;
+  padding-top: 19px;
+}
+.cookieDialog .cookieOptions {
+  margin-top: 18px;
+}
+.cookieDialog .cookieOptions button {
+  font-size: 14px;
+}
+.policyHint {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4a4c46;
+}
+.policyHint a,
+.dialogText a {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cookieNote {
+    animation: cookieIn 0.36s var(--ease) backwards;
+  }
+  .cookieDialog[open],
+  .cookieSaved {
+    animation: cookieIn 0.25s var(--ease);
+  }
+  @keyframes cookieIn {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .siteLinks {
+    gap: 12px;
+    padding-block: 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  .siteLinks nav {
+    width: 100%;
+    gap: 2px 22px;
+  }
+  .siteLinks > span {
+    order: 1;
+  }
+  .cookieNote {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 15px;
+    padding: 16px 18px;
+  }
+  .cookieNote .cookieOptions,
+  .cookieError {
+    grid-column: 1/-1;
+  }
+  .cookieNote svg {
+    align-self: start;
+    margin-top: 4px;
+  }
+  .cookieNote {
+    max-width: 580px;
+  }
+  .cookieNote .cookieOptions button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 520px) {
+  .cookieNote {
+    padding: 12px;
+    gap: 10px 9px;
+    font-size: 13px;
+  }
+  .cookieNote svg {
+    width: 22px;
+    margin-top: 0;
+  }
+  .cookieNote .cookieOptions button {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .cookieDialog .dialogHead {
+    padding: 12px 10px 12px 18px;
+    gap: 9px;
+  }
+  .cookieDialog .dialogHead > svg {
+    width: 23px;
+  }
+  .dialogText {
+    padding: 18px;
+    font-size: 14px;
+  }
+  .cookieDialog .cookieOptions button {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .siteLinks nav {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 26px;
+  }
+  .siteLinks .openCookies {
+    width: fit-content;
+  }
+}
+
+.policyPage {
+  width: min(calc(100% - 2 * var(--edge)), 1120px);
+  margin-inline: auto;
+  padding-block: clamp(36px, 5.5vw, 92px) clamp(65px, 8vw, 128px);
+}
+.policyHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 13px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(22px, 2.5vw, 38px);
+  border-bottom: 2px solid var(--ink);
+}
+.policyHead h1 {
+  font-size: clamp(44px, 6.25vw, 94px);
+  line-height: 1.08;
+}
+.policyHead p {
+  font-size: 14px;
+  font-weight: 620;
+  color: #51534d;
+}
+.policyGrid {
+  display: grid;
+  grid-template-columns: minmax(195px, 25%) 1fr;
+  gap: clamp(50px, 7vw, 120px);
+  align-items: start;
+  margin-top: clamp(30px, 3.7vw, 58px);
+}
+.policyGrid nav {
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  font-weight: 720;
+}
+.policyGrid nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.policyGrid nav a:hover {
+  background: #eeeae0;
+}
+.policyGrid nav [aria-current="page"] {
+  background: var(--sun) url(/grain.png);
+  border-color: var(--ink);
+}
+.policyBody {
+  min-width: 0;
+  max-width: 710px;
+  font-size: clamp(16px, 1.28vw, 18px);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.policyLead {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+}
+.policyBody h2 {
+  font-size: clamp(28px, 2.4vw, 38px);
+  margin: 1.25em 0 0.45em;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+.policyBody p + p {
+  margin-top: 14px;
+}
+.policyBody a:hover,
+.policyHint a:hover,
+.dialogText a:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+.cookieList dt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 14px;
+  flex-wrap: wrap;
+  font-weight: 780;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.cookieList code {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cookieList dd {
+  margin-top: 5px;
+}
+.policyChoice .openCookies {
+  margin-top: 22px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--warm);
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 720;
+}
+.policyChoice .openCookies:hover {
+  color: var(--sun);
+}
+.policyContact {
+  border-top: 2px solid;
+  margin-top: 42px;
+}
+.policyContact h2 {
+  margin-top: 24px;
+}
+.policyContact div {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .policyGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 20px;
+  }
+  .policyGrid nav {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    font-size: 14px;
+  }
+  .policyGrid nav a {
+    padding: 12px 10px;
+  }
+  .policyHead p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 420px) {
+  .policyGrid nav a {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .policyGrid nav a svg {
+    display: none;
+  }
+}
+.contactGrid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(44px, 8vw, 106px);
+  margin-top: clamp(26px, 4vw, 52px);
+}
+.contactGrid > * {
+  min-width: 0;
+}
+.contactInfo {
+  overflow-wrap: anywhere;
+}
+.contactInfo h2 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+.contactInfo p {
+  margin-top: 14px;
+}
+.contactInfo a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 10px;
+}
+.contactInfo p + p,
+.contactInfo a + p {
+  margin-top: 28px;
+}
+.messageRow {
+  border-top: 1px solid var(--line);
+  padding-block: 22px;
+  overflow-wrap: anywhere;
+}
+.messageRow > p {
+  white-space: pre-wrap;
+}
+.messageRow > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.messageRow > div:last-child a {
+  margin-right: auto;
+  max-width: 100%;
+}
+.messageRow a svg {
+  flex: none;
+}
+@media (max-width: 760px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .contactInfo p + p,
+  .contactInfo a + p {
+    margin-top: 14px;
+  }
+  .contactInfo p:last-of-type,
+  .contactInfo a:last-child {
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .contactInfo h2 {
+    display: none;
+  }
+}
+
+.surface:disabled,
+.cookieOptions button:disabled,
+.openCookies:disabled {
+  opacity: 1;
+  cursor: wait;
+}
